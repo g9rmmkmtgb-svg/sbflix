@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SBFLİX - En iyi filmleri ve dizileri keşfedin.">
+  <title>SBFLİX - Ana Sayfa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      color: #e5e5e5;
+      background-color: #0a0a0a;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== NAVİGASYON ===== */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(180deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 100%);
+      padding: 16px 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      color: #e50914;
+      margin: 0;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px rgba(229, 9, 20, 0.4);
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style-type: none;
+    }
+
+    .nav-links a {
+      color: #b3b3b3;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      transition: color 0.3s ease;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #e50914;
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .sag-taraf {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      padding: 10px 18px 10px 40px;
+      background-color: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: white;
+      border-radius: 24px;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      width: 220px;
+      transition: all 0.3s ease;
+    }
+
+    .search-box input:focus {
+      border-color: #e50914;
+      background-color: rgba(255,255,255,0.12);
+      width: 280px;
+      box-shadow: 0 0 15px rgba(229, 9, 20, 0.15);
+    }
+
+    .search-box::before {
+      content: '🔍';
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .profil-link {
+      color: #b3b3b3;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .profil-link:hover {
+      color: white;
+    }
+
+    /* ===== ANA İÇERİK ===== */
+    .ana-icerik {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    /* ===== HERO ALANI ===== */
+    .hero-alani {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      border-radius: 16px;
+      padding: 80px 48px;
+      margin-bottom: 56px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    .hero-alani::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.3) 60%, transparent 100%);
+      z-index: 1;
+    }
+
+    .hero-alani::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 40%;
+      background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 100%);
+      z-index: 1;
+    }
+
+    .hero-video-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #e50914, #b20710);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero-baslik {
+      font-size: 56px;
+      font-weight: 900;
+      margin: 0 0 16px 0;
+      text-transform: uppercase;
+      color: #ffffff;
+      letter-spacing: 3px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      line-height: 1.1;
+    }
+
+    .hero-detay {
+      color: #b3b3b3;
+      font-size: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-detay span {
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      backdrop-filter: blur(4px);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .hero-detay .imdb-badge {
+      background: linear-gradient(135deg, #f5c518, #dba800);
+      color: #000;
+      border: none;
+      font-weight: 700;
+    }
+
+    .hero-aciklama {
+      max-width: 520px;
+      line-height: 1.7;
+      color: #d4d4d4;
+      margin-bottom: 32px;
+      font-size: 15px;
+    }
+
+    /* ===== BUTONLAR ===== */
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: 'Inter', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn-kirmizi {
+      background: linear-gradient(135deg, #e50914, #b20710);
+      color: white;
+    }
+
+    .btn-kirmizi:hover {
+      background: linear-gradient(135deg, #ff1a25, #d40b17);
+      box-shadow: 0 8px 25px rgba(229, 9, 20, 0.4);
+    }
+
+    .btn-koyu {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-koyu:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ===== KATEGORİ BAŞLIKLARI ===== */
+    .kategori-basligi {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #ffffff;
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .kategori-basligi::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 2px;
+      bottom: 2px;
+      width: 4px;
+      background: linear-gradient(180deg, #e50914, #b20710);
+      border-radius: 4px;
+    }
+
+    /* ===== FİLM ŞERİTLERİ ===== */
+    .film-seridi-wrapper {
+      margin-bottom: 48px;
+    }
+
+    .film-seridi {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 24px;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+    }
+
+    .film-seridi::-webkit-scrollbar { height: 4px; }
+    .film-seridi::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 4px; }
+    .film-seridi::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 4px; }
+    .film-seridi::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+
+    /* ===== FİLM KARTLARI ===== */
+    .film-karti {
+      flex: 0 0 auto;
+      width: 200px;
+      height: 300px;
+      background: #111;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+      scroll-snap-align: start;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .film-karti img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.4s ease;
+      display: block;
+    }
+
+    .film-karti::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .film-karti:hover {
+      transform: scale(1.08) translateY(-8px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.7), 0 0 30px rgba(229, 9, 20, 0.1);
+      z-index: 10;
+      border-color: rgba(229, 9, 20, 0.3);
+    }
+
+    .film-karti:hover img {
+      transform: scale(1.1);
+      filter: brightness(1.15) saturate(1.1);
+    }
+
+    .film-karti:hover::after { opacity: 1; }
+
+    .film-karti .film-adi {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+
+    .film-karti:hover .film-adi {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== İLETİŞİM ===== */
+    .iletisim-bolumu {
+      background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 40px;
+      margin-top: 20px;
+    }
+
+    .iletisim-bolumu p {
+      color: #999;
+      margin-bottom: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .iletisim-bolumu strong { color: #e5e5e5; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      color: #555;
+      font-size: 13px;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    footer .footer-links a {
+      color: #666;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.3s;
+    }
+
+    footer .footer-links a:hover { color: #e50914; }
+
+    /* ===== SAYFA İÇERİKLERİ ===== */
+    .sayfa-icerigi {
+      display: none;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px 20px;
+      }
+      .nav-links { gap: 16px; }
+      .hero-alani { padding: 40px 24px; }
+      .hero-baslik { font-size: 32px; letter-spacing: 1px; }
+      .film-karti { width: 150px; height: 225px; }
+      .search-box input { width: 180px; }
+      .search-box input:focus { width: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVİGASYON -->
+  <nav>
+    <h1 class="logo" id="logoLink">SBFLİX</h1>
+    <ul class="nav-links">
+      <li><a href="javascript:void(0);" id="homeLink" class="active">Ana Sayfa</a></li>
+      <li><a href="javascript:void(0);" id="moviesLink">Filmler</a></li>
+      <li><a href="javascript:void(0);" id="seriesLink">Diziler</a></li>
+      <li><a href="javascript:void(0);" id="myListLink">Çocuk</a></li>
+    </ul>
+    <div class="sag-taraf">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Film ara...">
+      </div>
+      <a href="#" class="profil-link">👤 Profilim</a>
+    </div>
+  </nav>
+
+  <!-- ==================== ANA SAYFA ==================== -->
+  <div class="ana-icerik" id="home-page-content">
+
+    <!-- Hero -->
+    <div class="hero-alani">
+      <video autoplay loop muted playsinline class="hero-video-background">
+        <source src="video/hero-video.mp4" type="video/mp4">
+      </video>
+      <div class="hero-content">
+        <span class="hero-badge">🔥 Öne Çıkan</span>
+        <h2 class="hero-baslik">INTERSTELLAR</h2>
+        <div class="hero-detay">
+          <span>2014</span>
+          <span>Bilim Kurgu, Dram</span>
+          <span class="imdb-badge">⭐ 8.7 IMDb</span>
+        </div>
+        <p class="hero-aciklama">
+          İnsanlığın geleceği için solucan deliği aracılığıyla galaksiler arası destansı bir yolculuk.
+          Christopher Nolan'ın başyapıtı, bilim ve duygunun mükemmel birleşimi.
+        </p>
+        <div class="btn-group">
+          <button class="btn btn-kirmizi">▶ Şimdi İzle</button>
+          <button class="btn btn-koyu">+ Listeme Ekle</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popüler Filmler -->
+    <div class="film-seridi-wrapper">
+      <h3 class="kategori-basligi">Popüler Filmler</h3>
+      <div class="film-seridi">
+        <div class="film-karti"><img src="images/populer/titanic.jpg" alt="Titanic"><span class="film-adi">Titanic</span></div>
+        <div class="film-karti"><img src="images/populer/batman.jpg" alt="Batman"><span class="film-adi">Batman</span></div>
+        <div class="film-karti"><img src="images/populer/deadpool.jpg" alt="Deadpool"><span class="film-adi">Deadpool</span></div>
+        <div class="film-karti"><img src="images/populer/seytanin-avukati.jpg" alt="Şeytanın Avukatı"><span class="film-adi">Şeytanın Avukatı</span></div>
+        <div class="film-karti"><img src="images/populer/matrix.jpg" alt="Matrix"><span class="film-adi">Matrix</span></div>
+        <div class="film-karti"><img src="images/populer/yuzuklerin-efendisi.jpg" alt="Yüzüklerin Efendisi"><span class="film-adi">Yüzüklerin Efendisi</span></div>
+      </div>
+    </div>
+
+    <!-- Yeni Eklenenler -->
+    <div class="film-seridi-wrapper">
+      <h3 class="kategori-basligi">Yeni Eklenenler</h3>
+      <div class="film-seridi">
+        <div class="film-karti"><img src="images/yeni/godfather.jpg" alt="The Godfather"><span class="film-adi">The Godfather</span></div>
+        <div class="film-karti"><img src="images/yeni/joker.jpg" alt="Joker"><span class="film-adi">Joker</span></div>
+        <div class="film-karti"><img src="images/yeni/fight-club.jpg" alt="Fight Club"><span class="film-adi">Fight Club</span></div>
+        <div class="film-karti"><img src="images/yeni/memento.jpg" alt="Memento"><span class="film-adi">Memento</span></div>
+        <div class="film-karti"><img src="images/yeni/uyumsuz.jpg" alt="Uyumsuz"><span class="film-adi">Uyumsuz</span></div>
+        <div class="film-karti"><img src="images/yeni/charlie.jpg" alt="Charlie"><span class="film-adi">Charlie</span></div>
+      </div>
+    </div>
+
+    <!-- En Çok Oy Alan Filmler -->
+    <div class="film-seridi-wrapper">
+      <h3 class="kategori-basligi">En Çok Oy Alan Filmler</h3>
+      <div class="film-seridi">
+        <div class="film-karti"><img src="images/encokoylanan/brooklyn.jpg" alt="Brooklyn"><span class="film-adi">Brooklyn</span></div>
+        <div class="film-karti"><img src="images/encokoylanan/smallville.jpg" alt="Smallville"><span class="film-adi">Smallville</span></div>
+        <div class="film-karti"><img src="images/encokoylanan/friends.jpg" alt="Friends"><span class="film-adi">Friends</span></div>
+        <div class="film-karti"><img src="images/encokoylanan/sherlock.jpg" alt="Sherlock"><span class="film-adi">Sherlock</span></div>
+        <div class="film-karti"><img src="images/encokoylanan/succession.jpg" alt="Succession"><span class="film-adi">Succession</span></div>
+        <div class="film-karti"><img src="images/encokoylanan/prison-break.jpg" alt="Prison Break"><span class="film-adi">Prison Break</span></div>
+      </div>
+    </div>
+
+    <!-- İletişim -->
+    <div class="iletisim-bolumu">
+      <h3 class="kategori-basligi">Bize Ulaşın</h3>
+      <p style="margin-top: 16px;">Sorularınız veya geri bildirimleriniz için bizimle iletişime geçebilirsiniz:</p>
+      <p><strong>📧 E-posta:</strong> info.sudeberraflix@example.com</p>
+      <p><strong>📞 Telefon:</strong> +90 555 123 45 67</p>
+      <p><strong>📍 Adres:</strong> Kurgu Sokak, No: 123, Dijital Şehir, Türkiye</p>
+    </div>
+  </div>
+
+  <!-- ==================== FİLMLER SAYFASI ==================== -->
+  <div class="sayfa-icerigi" id="movies-page-content">
+
+    <!-- Marvel Serisi -->
+    <div class="film-seridi-wrapper">
+      <h3 class="kategori-basligi">Marvel Serisi</h3>
+      <div class="film-seridi">
+        <div class="film-karti"><img src="images/marvel/avengers.jpg" alt="Avengers"><span class="film-adi">Avengers</span></div>
+        <div class="film-karti"><img src="images/marvel/demir-adam.jpg" alt="Demir Adam"><span class="film-adi">Demir Adam</span></div>
+        <div class="film-karti"><img src="images/marvel/spider-man.jpg" alt="Spider-Man"><span class="film-adi">Spider-Man</span></div>
+        <div class="film-karti"><img src="images/marvel/civil-war.jpg" alt="Civil War"><span class="film-adi">Civil War</span></div>
+        <div class="film-karti"><img src="images/marvel/galaksi-koruyuculari.jpg" alt="Galaksi Koruyucuları"><span class="film-adi">Galaksi Koruyucuları</span></div>
+        <div class="film-karti"><img src="images/marvel/thor.jpg" alt="Thor"><span class="film-adi">Thor</span></div>
+      </div>
+    </div>
+
+    <!-- Harry Potter Serisi -->
+    <div class="film-seridi-wrapper">
+      <h3 class="kategori-basligi">Harry Potter Serisi</h3>
+      <div class="film-seridi">
+        <div class="film-karti"><img src="images/harrypotter/harry1.jpg" alt="Harry Potter 1"><span class="film-adi">Felsefe Taşı</span></div>
+        <div class="film-karti"><img src="images/harrypotter/harry2.jpg" alt="Harry Potter 2"><span class="film-adi">Sırlar Odası</span></div>
+        <div class="film-karti"><img src="images/harrypotter/harry3.jpg" alt="Harry Potter 3"><span class="film-adi">Azkaban Tutsağı</span></div>
+        <div class="film-karti"><img src="images/harrypotter/harry4.jpg" alt="Harry Potter 4"><span class="film-adi">Ateş Kadehi</span></div>
+        <div class="film-karti"><img src="images/harrypotter/harry5.jpg" alt="Harry Potter 5"><span class="film-adi">Zümrüdüanka Yoldaşlığı</span></div>
+        <div class="film-karti"><img src="images/harrypotter/harry6.jpg" alt="Harry Potter 6"><span class="film-adi">Melez Prens</span></div>
+      </div>
+    </div>
+
+    <!-- Romantik - Komedi -->
+    <div class="film-seridi-wrapper">
+      <h3 class="kategori-basligi">Romantik - Komedi</h3>
+      <div class="film-seridi">
+        <div class="film-karti"><img src="images/romantik/10-things.jpg" alt="10 Things I Hate About You"><span class="film-adi">10 Things I Hate About You</span></div>
+        <div class="film-karti"><img src="images/romantik/elbise.jpg" alt="Elbise"><span class="film-adi">Elbise</span></div>
+        <div class="film-karti"><img src="images/romantik/free-guy.jpg" alt="Free Guy"><span class="film-adi">Free Guy</span></div>
+        <div class="film-karti"><img src="images/romantik/13-yas.jpg" alt="13 Going on 30"><span class="film-adi">13 Going on 30</span></div>
+        <div class="film-karti"><img src="images/romantik/27-elbise.jpg" alt="27 Dresses"><span class="film-adi">27 Dresses</span></div>
+        <div class="film-karti"><img src="images/romantik/cinderella.jpg" alt="Cinderella"><span class="film-adi">Cinderella</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DİZİLER SAYFASI ==================== -->
+  <div class="sayfa-icerigi" id="series-page-content">
+
+    <!-- Popüler Diziler -->
+    <div class="film-seridi-wrapper">
+      <h3 class="kategori-basligi">Popüler Diziler</h3>
+      <div class="film-seridi">
+        <div class="film-karti"><img src="images/diziler-populer/dexter.jpg" alt="Dexter"><span class="film-adi">Dexter</span></div>
+        <div class="film-karti"><img src="images/diziler-populer/tvd.jpg" alt="The Vampire Diaries"><span class="film-adi">The Vampire Diaries</span></div>
+        <div class="film-karti"><img src="images/diziler-populer/got.jpg" alt="Game of Thrones"><span class="film-adi">Game of Thrones</span></div>
+        <div class="film-karti"><img src="images/diziler-populer/himym.jpg" alt="How I Met Your Mother"><span class="film-adi">How I Met Your Mother</span></div>
+        <div class="film-karti"><img src="images/diziler-populer/gossip-girl.jpg" alt="Gossip Girl"><span class="film-adi">Gossip Girl</span></div>
+        <div class="film-karti"><img src="images/diziler-populer/the-office.jpg" alt="The Office"><span class="film-adi">The Office</span></div>
+      </div>
+    </div>
+
+    <!-- Yeni Eklenen Diziler -->
+    <div class="film-seridi-wrapper">
+      <h3 class="kategori-basligi">Yeni Eklenen Diziler</h3>
+      <div class="film-seridi">
+        <div class="film-karti"><img src="images/diziler-yeni/the-100.jpg" alt="The 100"><span class="film-adi">The 100</span></div>
+        <div class="film-karti"><img src="images/diziler-yeni/teen-wolf.jpg" alt="Teen Wolf"><span class="film-adi">Teen Wolf</span></div>
+        <div class="film-karti"><img src="images/diziler-yeni/one-tree-hill.jpg" alt="One Tree Hill"><span class="film-adi">One Tree Hill</span></div>
+        <div class="film-karti"><img src="images/diziler-yeni/the-walking-dead.jpg" alt="The Walking Dead"><span class="film-adi">The Walking Dead</span></div>
+        <div class="film-karti"><img src="images/diziler-yeni/gilmore-girls.jpg" alt="Gilmore Girls"><span class="film-adi">Gilmore Girls</span></div>
+        <div class="film-karti"><img src="images/diziler-yeni/breaking-bad.jpg" alt="Breaking Bad"><span class="film-adi">Breaking Bad</span></div>
+      </div>
+    </div>
+
+    <!-- Önerilen Diziler -->
+    <div class="film-seridi-wrapper">
+      <h3 class="kategori-basligi">Önerilen Diziler</h3>
+      <div class="film-seridi">
+        <div class="film-karti"><img src="images/diziler-onerilen/peaky-blinders.jpg" alt="Peaky Blinders"><span class="film-adi">Peaky Blinders</span></div>
+        <div class="film-karti"><img src="images/diziler-onerilen/avatar.jpg" alt="Avatar"><span class="film-adi">Avatar</span></div>
+        <div class="film-karti"><img src="images/diziler-onerilen/baslangic.jpg" alt="Başlangıç"><span class="film-adi">Başlangıç</span></div>
+        <div class="film-karti"><img src="images/diziler-onerilen/maze-runner.jpg" alt="Maze Runner"><span class="film-adi">Maze Runner</span></div>
+        <div class="film-karti"><img src="images/diziler-onerilen/parasite.jpg" alt="Parasite"><span class="film-adi">Parasite</span></div>
+        <div class="film-karti"><img src="images/diziler-onerilen/harry-potter.jpg" alt="Harry Potter"><span class="film-adi">Harry Potter</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ÇOCUK SAYFASI ==================== -->
+  <div class="sayfa-icerigi" id="my-list-page-content">
+
+    <!-- En Çok Sevilenler -->
+    <div class="film-seridi-wrapper">
+      <h3 class="kategori-basligi">En Çok Sevilenler</h3>
+      <div class="film-seridi">
+        <div class="film-karti"><img src="images/cocuk-sevilen/big-hero-6.jpg" alt="Big Hero 6"><span class="film-adi">Big Hero 6</span></div>
+        <div class="film-karti"><img src="images/cocuk-sevilen/ejderha.jpg" alt="Ejderhanı Nasıl Eğitirsin"><span class="film-adi">Ejderhanı Nasıl Eğitirsin</span></div>
+        <div class="film-karti"><img src="images/cocuk-sevilen/canavarlar-sirketi.jpg" alt="Canavarlar Şirketi"><span class="film-adi">Canavarlar Şirketi</span></div>
+        <div class="film-karti"><img src="images/cocuk-sevilen/ters-yuz.jpg" alt="Ters Yüz"><span class="film-adi">Ters Yüz</span></div>
+        <div class="film-karti"><img src="images/cocuk-sevilen/zootopia.jpg" alt="Zootopia"><span class="film-adi">Zootopia</span></div>
+        <div class="film-karti"><img src="images/cocuk-sevilen/cilgin-hirsiz.jpg" alt="Çılgın Hırsız"><span class="film-adi">Çılgın Hırsız</span></div>
+      </div>
+    </div>
+
+    <!-- Ailecek İzle -->
+    <div class="film-seridi-wrapper">
+      <h3 class="kategori-basligi">Ailecek İzle</h3>
+      <div class="film-seridi">
+        <div class="film-karti"><img src="images/cocuk-aile/ters-yuz.jpg" alt="Ters Yüz"><span class="film-adi">Ters Yüz</span></div>
+        <div class="film-karti"><img src="images/cocuk-aile/zootopia.jpg" alt="Zootopia"><span class="film-adi">Zootopia</span></div>
+        <div class="film-karti"><img src="images/cocuk-aile/cilgin-hirsiz.jpg" alt="Çılgın Hırsız"><span class="film-adi">Çılgın Hırsız</span></div>
+        <div class="film-karti"><img src="images/cocuk-aile/kung-fu-panda.jpg" alt="Kung Fu Panda"><span class="film-adi">Kung Fu Panda</span></div>
+        <div class="film-karti"><img src="images/cocuk-aile/gardiyanlar.jpg" alt="Galaksinin Koruyucuları"><span class="film-adi">Galaksinin Koruyucuları</span></div>
+        <div class="film-karti"><img src="images/cocuk-aile/up.jpg" alt="Up"><span class="film-adi">Up</span></div>
+      </div>
+    </div>
+
+    <!-- Yeni Çıkanlar -->
+    <div class="film-seridi-wrapper">
+      <h3 class="kategori-basligi">Yeni Çıkanlar</h3>
+      <div class="film-seridi">
+        <div class="film-karti"><img src="images/cocuk-yeni/coco.jpg" alt="Coco"><span class="film-adi">Coco</span></div>
+        <div class="film-karti"><img src="images/cocuk-yeni/encanto.jpg" alt="Encanto"><span class="film-adi">Encanto</span></div>
+        <div class="film-karti"><img src="images/cocuk-yeni/moana.jpg" alt="Moana"><span class="film-adi">Moana</span></div>
+        <div class="film-karti"><img src="images/cocuk-yeni/ratatouille.jpg" alt="Ratatouille"><span class="film-adi">Ratatouille</span></div>
+        <div class="film-karti"><img src="images/cocuk-yeni/madagaskar.jpg" alt="Madagaskar"><span class="film-adi">Madagaskar</span></div>
+        <div class="film-karti"><img src="images/cocuk-yeni/trolls.jpg" alt="Trolls"><span class="film-adi">Trolls</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <a href="#">Hakkımızda</a>
+      <a href="#">Gizlilik Politikası</a>
+      <a href="#">Kullanım Koşulları</a>
+      <a href="#">Yardım Merkezi</a>
+      <a href="#">İletişim</a>
+    </div>
+    <p>&copy; 2026 SBFLİX. Tüm hakları saklıdır.</p>
+  </footer>
+
+  <!-- SES EFEKTİ -->
+  <audio id="hoverSound" src="audio/hover-sound.wav" preload="auto"></audio>
+
+  <script>
+    // ===== SAYFA NAVİGASYONU =====
+    const navLinks = {
+      home: document.getElementById('homeLink'),
+      movies: document.getElementById('moviesLink'),
+      series: document.getElementById('seriesLink'),
+      myList: document.getElementById('myListLink'),
+      logo: document.getElementById('logoLink')
+    };
+
+    const pages = {
+      home: document.getElementById('home-page-content'),
+      movies: document.getElementById('movies-page-content'),
+      series: document.getElementById('series-page-content'),
+      myList: document.getElementById('my-list-page-content')
+    };
+
+    const allNavAnchors = document.querySelectorAll('.nav-links a');
+
+    function showPage(pageKey) {
+      Object.values(pages).forEach(page => {
+        page.style.display = 'none';
+      });
+      allNavAnchors.forEach(a => a.classList.remove('active'));
+
+      if (pages[pageKey]) {
+        pages[pageKey].style.display = 'block';
+      }
+      if (navLinks[pageKey] && pageKey !== 'logo') {
+        navLinks[pageKey].classList.add('active');
+      } else if (pageKey === 'home') {
+        navLinks.home.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    navLinks.home.addEventListener('click', (e) => { e.preventDefault(); showPage('home'); });
+    navLinks.movies.addEventListener('click', (e) => { e.preventDefault(); showPage('movies'); });
+    navLinks.series.addEventListener('click', (e) => { e.preventDefault(); showPage('series'); });
+    navLinks.myList.addEventListener('click', (e) => { e.preventDefault(); showPage('myList'); });
+    navLinks.logo.addEventListener('click', () => { showPage('home'); });
+
+    // ===== HOVER SES EFEKTİ =====
+    const hoverSound = document.getElementById('hoverSound');
+
+    // Tarayıcı politikası gereği ilk tıklamada sesi aktif et
+    function enableAudioOnFirstClick() {
+      if (hoverSound) {
+        hoverSound.volume = 0.1;
+        hoverSound.play().then(() => {
+          document.removeEventListener('click', enableAudioOnFirstClick);
+          hoverSound.pause();
+        }).catch(() => {});
+      }
+    }
+    document.addEventListener('click', enableAudioOnFirstClick);
+
+    // Buton ve kartlara hover sesi ekle
+    document.querySelectorAll('.btn, .film-karti').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        if (hoverSound) {
+          hoverSound.currentTime = 0;
+          hoverSound.volume = 1.0;
+          hoverSound.play().catch(() => {});
+        }
+      });
+    });
+
+    // ===== ARAMA FONKSİYONU =====
+    document.getElementById('searchInput').addEventListener('input', function() {
+      const query = this.value.toLowerCase().trim();
+      document.querySelectorAll('.film-karti').forEach(card => {
+        const filmName = card.querySelector('.film-adi');
+        const altText = card.querySelector('img') ? card.querySelector('img').alt : '';
+        let text = '';
+        if (filmName) text += filmName.textContent.toLowerCase();
+        text += ' ' + altText.toLowerCase();
+
+        card.style.opacity = (query === '' || text.includes(query)) ? '1' : '0.15';
+      });
+    });
+
+    // ===== SCROLL ANİMASYONU =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.film-seridi-wrapper, .iletisim-bolumu').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+
+    // İlk yüklemede ana sayfa elementlerini göster
+    setTimeout(() => {
+      document.querySelectorAll('#home-page-content .film-seridi-wrapper, #home-page-content .iletisim-bolumu').forEach(el => {
+        el.style.opacity = '1';
+        el.style.transform = 'translateY(0)';
+      });
+    }, 100);
+  </script>
+
+</body>
+</html>
